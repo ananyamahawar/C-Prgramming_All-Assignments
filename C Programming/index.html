@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home::Ananya Mahawar</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>C Programming Assignment</h1>
+            <p>By - Ananya Mahawar - <span>BCA 1 Semester - Dezyne &Eacute;cole College</span></p>
+        </div>
+        <div class="main">
+            <div class="left-panel">
+                <h2>Program List</h2>
+                <ul>
+                    <li><a href="#" onclick="loadFile('Programs/program1.c', 1)">Program 1</a></li>
+                    <li><a href="#" onclick="loadFile('programs/Program2.c', 2)">Program 2</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program3.c', 3)">Program 3</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program4.c', 4)">Program 4</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program5.c', 5)">Program 5</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program6.c', 6)">Program 6</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program7.c', 7)">Program 7</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program8.c', 8)">Program 8</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program9.c', 9)">Program 9</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program10.c', 10)">Program 10</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program11.c', 11)">Program 11</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program12.c', 12)">Program 12</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program13.c', 2)">Program 13</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program14.c', 2)">Program 14</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program15.c', 15)">Program 15</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program16.c', 16)">Program 16</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program17.c', 17)">Program 17</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program18.c', 18)">Program 18</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program19.c', 19)">Program 19</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program20.c', 20)">Program 20</a></li>
+                    <li><a href="#" onclick="loadFile('programs/nsc.c', 2)">Program 21</a></li>
+                </ul>
+            </div>
+            <div class="right-panel">
+                <h2 id="filename">Select a program</h2>
+                <pre id="code"></pre>
+            </div>
+        </div>
+        <div class="footer">
+            <p>&copy; 2024 Ananya Mahawar. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>
+
+<!-- <div class="content">
+            <h2 id="filename">Select a program</h2>
+            <pre id="code"></pre>
+        </div>
+         -->
+<script>
+var arr = [
+    "Write A Program to Take input from user and print Hello World.",
+    "Write A Program to Take input from user and check number is prime or not."
+];
+function loadFile(filename, index) {
+
+    fetch(filename)
+    .then(response => {
+        if (!response.ok)
+            throw new Error("Cannot load file");
+        return response.text();
+    })
+    .then(data => {
+        document.getElementById("filename").textContent =
+            arr[index - 1];
+
+        document.getElementById("code").textContent =
+            data;
+    })
+    .catch(error => {
+        document.getElementById("code").textContent =
+            error.message;
+    });
+
+}
+</script>
